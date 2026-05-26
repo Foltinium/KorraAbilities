@@ -1,0 +1,8 @@
+name: KorraAbilities
+version: '${version}'
+
+main: ru.foltinium.korraabilities.KorraAbilities
+api-version: '1.21'
+depend:
+  - ProjectKorra
+load: POSTWORLD

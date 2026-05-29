@@ -6,7 +6,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerToggleSneakEvent;
-import ru.foltinium.korraabilities.abilities.TestAbility;
+import ru.foltinium.korraabilities.abilities.FireTriad;
 
 public class AbilityListener implements Listener {
     @EventHandler
@@ -16,11 +16,11 @@ public class AbilityListener implements Listener {
         }
 
         Player player = event.getPlayer();
-        BendingPlayer bPlayer = new BendingPlayer(player);
+        BendingPlayer bPlayer = BendingPlayer.getBendingPlayer(player);
 
         if (bPlayer == null) return;
 
-        if (bPlayer.getBoundAbilityName().equalsIgnoreCase("TestAbility"))
-            if (!CoreAbility.hasAbility(player, TestAbility.class)) new TestAbility(player);
+        if (bPlayer.getBoundAbilityName().equalsIgnoreCase("FireTriad"))
+            if (!CoreAbility.hasAbility(player, FireTriad.class)) new FireTriad(player);
     }
 }

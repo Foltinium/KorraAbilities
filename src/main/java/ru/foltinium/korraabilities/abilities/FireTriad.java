@@ -12,28 +12,27 @@ import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 
 public class FireTriad extends FireAbility {
+    private boolean isCharged = false;
+    private boolean isFired = false;
+
     private Location location;
     private Vector direction;
     private double speed = 1.2;
     private double damage = 3.0;
     private double range = 25.0;
 
-    private long startTime;
-    private long maxDuration = 2500L;
+    private long chargeStartTime;
+    private long chargeDuration = 2000L;
+    private long flightStartTime;
+    private long maxFlightDuration = 2500L;
 
     public FireTriad(Player player) {
         super(player);
 
         if (this.bPlayer.canBend(this)) {
-            this.location = player.getEyeLocation();
-            this.direction = player.getLocation().getDirection().normalize().multiply(speed);
-
-            this.startTime = System.currentTimeMillis();
-
-            player.getWorld().playSound(location, Sound.ENTITY_GHAST_SHOOT, 1.0f, 1.2f);
+            this.chargeStartTime = System.currentTimeMillis();
 
             this.start();
-            this.bPlayer.addCooldown(this);
         }
     }
 
@@ -44,7 +43,41 @@ public class FireTriad extends FireAbility {
             return;
         }
 
-        if (System.currentTimeMillis() > this.startTime + this.maxDuration) {
+        if (!isFired) {
+            if (!bPlayer.getBoundAbilityName().equalsIgnoreCase(getName())) {
+                remove();
+                return;
+            }
+
+            if (player.isSneaking()) {
+                if (!isCharged) {
+                    player.getWorld().spawnParticle(Particle.SMOKE, player.getLocation().add(0, 1, 0), 2, .3, .3, .3, .01);
+
+                    if (System.currentTimeMillis() >= chargeStartTime + chargeDuration) {
+                        isCharged = true;
+                        player.getWorld().playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.0f);
+                    }
+                } else  {
+                    player.getWorld().spawnParticle(Particle.FLAME, player.getEyeLocation().add(player.getLocation().getDirection().multiply(.5)), 3, .1, .1, .1, .02);
+                }
+            } else {
+                if (isCharged) {
+                    isFired = true;
+                    this.flightStartTime = System.currentTimeMillis();
+                    this.location = player.getEyeLocation();
+                    this.direction = player.getEyeLocation().getDirection().normalize().multiply(speed);
+
+                    player.getWorld().playSound(location, Sound.ENTITY_GHAST_SHOOT, 1.0f, 1.2f);
+                    this.bPlayer.addCooldown(this);
+                } else {
+                    remove();
+                }
+            }
+
+            return;
+        }
+
+        if (System.currentTimeMillis() > this.flightStartTime + maxFlightDuration) {
             remove();
             return;
         }

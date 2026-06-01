@@ -1,7 +1,7 @@
-name: KorraAbilities
+name: Korrium
 version: '${version}'
 
-main: ru.foltinium.korraabilities.KorraAbilities
+main: ru.foltinium.korrium.Korrium
 api-version: '1.21'
 depend:
   - ProjectKorra

@@ -1,0 +1,18 @@
+Korrium:
+  Fire:
+    FireTriad:
+      ChargeDuration: 2000
+      Cooldown: 10000
+      Main:
+        Damage: 2.0
+        Speed: 0.75
+        Range: 24.0
+        CollisionRadius: 0.5
+      Sub:
+        Damage: 1.0
+        Speed: 0.6
+        Range: 18.0
+        CollisionRadius: 0.3
+      Spiral:
+        Radius: 0.8
+        RotationSpeed: 0.5

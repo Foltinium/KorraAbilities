@@ -1,1 +1,1 @@
-rootProject.name = "KorraAbilities"
+rootProject.name = "Korrium"

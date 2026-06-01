@@ -1,4 +1,4 @@
-package ru.foltinium.korraabilities.listeners;
+package ru.foltinium.korrium.listener;
 
 import com.projectkorra.projectkorra.BendingPlayer;
 import com.projectkorra.projectkorra.ability.CoreAbility;
@@ -6,7 +6,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerToggleSneakEvent;
-import ru.foltinium.korraabilities.abilities.FireTriad;
+import ru.foltinium.korrium.ability.firebending.FireTriad;
 
 public class AbilityListener implements Listener {
     @EventHandler

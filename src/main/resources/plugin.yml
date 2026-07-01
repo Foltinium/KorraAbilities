@@ -6,3 +6,7 @@ api-version: '1.21'
 depend:
   - ProjectKorra
 load: POSTWORLD
+commands:
+  korrium:
+    description: Основная команда плагина Korrium
+    usage: /korrium <reload>

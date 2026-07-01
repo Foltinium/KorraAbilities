@@ -1,6 +1,7 @@
 package ru.foltinium.korrium.ability.firebending;
 
 import com.projectkorra.projectkorra.GeneralMethods;
+import com.projectkorra.projectkorra.ProjectKorra;
 import com.projectkorra.projectkorra.ability.AddonAbility;
 import com.projectkorra.projectkorra.ability.FireAbility;
 import com.projectkorra.projectkorra.attribute.Attribute;
@@ -16,51 +17,49 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
+import ru.foltinium.korrium.Korrium;
+import ru.foltinium.korrium.config.ConfigManager;
 
 public class FireTriad extends FireAbility implements AddonAbility {
-    private static final int MAX_TICKS = 10000;
+    private static final long MS_PER_TICK = 50L;
+    private static final double VERTICAL_THRESHOLD = 0.9;
 
-    private static long CHARGE_DURATION;
-    private static long COOLDOWN;
+    private static String DESCRIPTION;
+    private static String INSTRUCTIONS;
 
-    private static double MAIN_DAMAGE;
-    private static double MAIN_SPEED;
-    private static double MAIN_RANGE;
-    private static double MAIN_COLLISION_RADIUS;
-
-    private static double SUB_DAMAGE;
-    private static double SUB_SPEED;
-    private static double SUB_RANGE;
-    private static double SUB_COLLISION_RADIUS;
-
-    private static double SPIRAL_RADIUS;
-    private static double ROTATION_SPEED;
-
-    private int ticks = 0;
-
-    private boolean isCharged = false;
-    private boolean isFired = false;
+    private boolean isCharged;
+    private boolean isFired;
 
     private boolean mainAlive = true;
     private boolean sub1Alive = true;
     private boolean sub2Alive = true;
 
     private Location axisLocation;
-    private Location startLocation;
     private Vector mainDirection;
+    private double travelled;
 
-    @Attribute(Attribute.SPEED)
+    private Vector mainStep;
+    private Vector right;
+    private Vector normalUp;
+
+    @Attribute("MainSpeed")
     private double mainSpeed;
-    @Attribute(Attribute.DAMAGE)
+    @Attribute("MainDamage")
     private double mainDamage;
-    @Attribute(Attribute.RANGE)
+    @Attribute("MainRange")
     private double mainRange;
+    private int burningTime;
     private double mainCollisionRadius;
 
+    @Attribute("SubSpeed")
     private double subSpeed;
+    @Attribute("SubDamage")
     private double subDamage;
+    @Attribute("SubRange")
     private double subRange;
     private double subCollisionRadius;
+
+    private double subSpeedRatio;
 
     private double rotationAngle;
     private double rotationSpeed;
@@ -70,99 +69,53 @@ public class FireTriad extends FireAbility implements AddonAbility {
     private long chargeDuration;
     private long flightStartTime;
     private long maxFlightDuration;
+    @Attribute(Attribute.COOLDOWN)
     private long cooldown;
 
     public FireTriad(Player player) {
         super(player);
 
+        if (!bPlayer.canBend(this)) return;
+
         setFields();
 
-        if (player == null || !this.bPlayer.canBend(this)) {
-            return;
-        }
+        if (player.getLocation().getBlock().isLiquid()) return;
 
-        if (player.getLocation().getBlock().isLiquid()) {
-            return;
-        }
-
-        this.chargeStartTime = System.currentTimeMillis();
-        this.start();
+        chargeStartTime = System.currentTimeMillis();
+        start();
     }
 
-    public static void initConfig(FileConfiguration config) {
-        CHARGE_DURATION = config.getLong("Korrium.Fire.FireTriad.ChargeDuration", 2000L);
-        COOLDOWN = config.getLong("Korrium.Fire.FireTriad.Cooldown", 10000L);
-
-        MAIN_DAMAGE = config.getDouble("Korrium.Fire.FireTriad.Main.Damage", 2.0);
-        MAIN_SPEED = config.getDouble("Korrium.Fire.FireTriad.Main.Speed", 0.75);
-        MAIN_RANGE = config.getDouble("Korrium.Fire.FireTriad.Main.Range", 24.0);
-        MAIN_COLLISION_RADIUS = config.getDouble("Korrium.Fire.FireTriad.Main.CollisionRadius", 0.5);
-
-        SUB_DAMAGE = config.getDouble("Korrium.Fire.FireTriad.Sub.Damage", 1.0);
-        SUB_SPEED = config.getDouble("Korrium.Fire.FireTriad.Sub.Speed", 0.6);
-        SUB_RANGE = config.getDouble("Korrium.Fire.FireTriad.Sub.Range", 18.0);
-        SUB_COLLISION_RADIUS = config.getDouble("Korrium.Fire.FireTriad.Sub.CollisionRadius", 0.3);
-
-        SPIRAL_RADIUS = config.getDouble("Korrium.Fire.FireTriad.Spiral.Radius", 0.8);
-        ROTATION_SPEED = config.getDouble("Korrium.Fire.FireTriad.Spiral.RotationSpeed", 0.5);
+    public static void initTexts(FileConfiguration config) {
+        DESCRIPTION = config.getString("Korrium.Fire.FireTriad.Description");
+        INSTRUCTIONS = config.getString("Korrium.Fire.FireTriad.Instructions");
     }
 
     private void setFields() {
-        this.chargeDuration = CHARGE_DURATION;
-        this.cooldown = COOLDOWN;
+        FileConfiguration config = ConfigManager.getConfig();
 
-        this.mainSpeed = MAIN_SPEED;
-        this.mainRange = MAIN_RANGE;
-        this.mainCollisionRadius = MAIN_COLLISION_RADIUS;
+        cooldown = config.getLong("Korrium.Fire.FireTriad.Cooldown");
+        chargeDuration = config.getLong("Korrium.Fire.FireTriad.ChargeDuration");
 
-        this.subSpeed = SUB_SPEED;
-        this.subRange = SUB_RANGE;
-        this.subCollisionRadius = SUB_COLLISION_RADIUS;
+        mainRange = config.getDouble("Korrium.Fire.FireTriad.Main.Range");
+        mainSpeed = config.getDouble("Korrium.Fire.FireTriad.Main.Speed") * (ProjectKorra.time_step / 1000.0);
+        burningTime = config.getInt("Korrium.Fire.FireTriad.Main.BurningTime");
+        mainCollisionRadius = config.getDouble("Korrium.Fire.FireTriad.Main.CollisionRadius");
 
-        this.spiralRadius = SPIRAL_RADIUS;
-        this.rotationSpeed = ROTATION_SPEED;
+        subRange = config.getDouble("Korrium.Fire.FireTriad.Sub.Range");
+        subSpeed = config.getDouble("Korrium.Fire.FireTriad.Sub.Speed") * (ProjectKorra.time_step / 1000.0);
+        subCollisionRadius = config.getDouble("Korrium.Fire.FireTriad.Sub.CollisionRadius");
 
-        double dayFactor = (player != null) ? getDayFactor() : 1.0;
-        this.mainDamage = MAIN_DAMAGE * dayFactor;
-        this.subDamage = SUB_DAMAGE * dayFactor;
+        spiralRadius = config.getDouble("Korrium.Fire.FireTriad.Spiral.Radius");
+        rotationSpeed = config.getDouble("Korrium.Fire.FireTriad.Spiral.RotationSpeed");
 
-        long mainDuration = (long) ((this.mainRange / this.mainSpeed) * 50);
-        long subDuration = (long) ((this.subRange / this.subSpeed) * 50);
-        this.maxFlightDuration = Math.max(mainDuration, subDuration) + 500;
-    }
+        double dayFactor = getDayFactor();
+        mainDamage = config.getDouble("Korrium.Fire.FireTriad.Main.Damage") * dayFactor;
+        subDamage = config.getDouble("Korrium.Fire.FireTriad.Sub.Damage") * dayFactor;
 
-    private boolean checkCollision(Location loc, double damage, boolean ignite, double collisionRadius) {
-        if (RegionProtection.isRegionProtected(this, loc)) {
-            return true;
-        }
-
-        Block block = loc.getBlock();
-        if (block.getType().isSolid() || block.getType() == Material.WATER) {
-            if (block.getType() == Material.WATER) {
-                loc.getWorld().spawnParticle(Particle.POOF, loc, 5, .1, .1, .1, .05);
-                loc.getWorld().playSound(loc, Sound.BLOCK_FIRE_EXTINGUISH, .5f, 1.5f);
-            }
-            return true;
-        }
-
-        for (Entity entity : GeneralMethods.getEntitiesAroundPoint(loc, collisionRadius)) {
-            if (entity instanceof LivingEntity target && !entity.equals(player)) {
-                DamageHandler.damageEntity(target, damage, this);
-
-                if (ignite) {
-                    target.setFireTicks(40);
-                }
-
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    @Override
-    public void load() {
-
+        long mainDuration = (long) ((mainRange / mainSpeed) * MS_PER_TICK);
+        long subDuration = (long) ((subRange / subSpeed) * MS_PER_TICK);
+        maxFlightDuration = Math.max(mainDuration, subDuration) + 500;
+        subSpeedRatio = subSpeed / mainSpeed;
     }
 
     @Override
@@ -173,55 +126,77 @@ public class FireTriad extends FireAbility implements AddonAbility {
         }
 
         if (!isFired) {
-            if (!bPlayer.getBoundAbilityName().equalsIgnoreCase(getName())) {
-                remove();
-                return;
-            }
-
-            if (player.getLocation().getBlock().isLiquid()) {
-                remove();
-                return;
-            }
-
-            if (player.isSneaking()) {
-                if (!isCharged) {
-                    player.getWorld().spawnParticle(Particle.SMOKE, player.getLocation().add(0, 1, 0), 2, .3, .3, .3, .01);
-
-                    if (System.currentTimeMillis() >= chargeStartTime + chargeDuration) {
-                        isCharged = true;
-                        player.getWorld().playSound(player.getLocation(), Sound.ENTITY_GHAST_SHOOT, 1.0f, 1.3f);
-                    }
-                } else {
-                    player.getWorld().spawnParticle(Particle.FLAME, player.getEyeLocation().add(player.getLocation().getDirection().multiply(.5)), 1, .05, .05, .05, .01);
-                }
-            } else {
-                if (isCharged) {
-                    isFired = true;
-                    this.flightStartTime = System.currentTimeMillis();
-                    this.axisLocation = player.getEyeLocation().clone();
-                    this.startLocation = this.axisLocation.clone();
-                    this.mainDirection = player.getEyeLocation().getDirection().normalize();
-
-                    player.getWorld().playSound(axisLocation, Sound.ENTITY_GHAST_SHOOT, 1.0f, 1.1f);
-                    this.bPlayer.addCooldown(this);
-                } else {
-                    remove();
-                }
-            }
-
-            return;
+            progressCharge();
+        } else {
+            progressFlight();
         }
+    }
 
-        this.ticks++;
-        if (this.ticks > MAX_TICKS || System.currentTimeMillis() > this.flightStartTime + this.maxFlightDuration || (!mainAlive && !sub1Alive && !sub2Alive)) {
+    private void progressCharge() {
+        if (!bPlayer.getBoundAbilityName().equalsIgnoreCase(getName())) {
             remove();
             return;
         }
 
-        axisLocation.add(mainDirection.clone().multiply(mainSpeed));
-        double axisDistance = axisLocation.distance(startLocation);
+        if (player.getLocation().getBlock().isLiquid()) {
+            remove();
+            return;
+        }
 
-        if (axisDistance > mainRange) {
+        if (player.isSneaking()) {
+            handleCharging();
+        } else if (isCharged) {
+            fire();
+        } else {
+            remove();
+        }
+    }
+
+    private void handleCharging() {
+        if (!isCharged) {
+            player.getWorld().spawnParticle(Particle.SMOKE, player.getLocation().add(0, 1, 0), 2, .3, .3, .3, .01);
+
+            if (System.currentTimeMillis() >= chargeStartTime + chargeDuration) {
+                isCharged = true;
+                player.getWorld().playSound(player.getLocation(), Sound.ENTITY_GHAST_SHOOT, 1.0f, 1.3f);
+            }
+        } else {
+            Location eyeLoc = player.getEyeLocation();
+            player.getWorld().spawnParticle(Particle.FLAME, eyeLoc.add(eyeLoc.getDirection().multiply(.5)), 1, .05, .05, .05, .01);
+        }
+    }
+
+    private void fire() {
+        isFired = true;
+        Location eyeLoc = player.getEyeLocation();
+        flightStartTime = System.currentTimeMillis();
+        axisLocation = eyeLoc.clone();
+        mainDirection = eyeLoc.getDirection().normalize();
+        mainStep = mainDirection.clone().multiply(mainSpeed);
+        Vector up = Math.abs(mainDirection.getY()) > VERTICAL_THRESHOLD
+                ? new Vector(1, 0, 0)
+                : new Vector(0, 1, 0);
+        right = mainDirection.clone().crossProduct(up).normalize();
+        normalUp = right.clone().crossProduct(mainDirection).normalize();
+        player.getWorld().playSound(axisLocation, Sound.ENTITY_GHAST_SHOOT, 1.0f, 1.1f);
+        bPlayer.addCooldown(this);
+    }
+
+    private void progressFlight() {
+        if (System.currentTimeMillis() > flightStartTime + maxFlightDuration || (!mainAlive && !sub1Alive && !sub2Alive)) {
+            remove();
+            return;
+        }
+
+        advanceMain();
+        advanceSubProjectiles();
+    }
+
+    private void advanceMain() {
+        axisLocation.add(mainStep);
+        travelled += mainSpeed;
+
+        if (travelled > mainRange) {
             mainAlive = false;
         }
 
@@ -233,67 +208,69 @@ public class FireTriad extends FireAbility implements AddonAbility {
                 mainAlive = false;
             }
         }
+    }
 
-        double subDistance = axisDistance * (subSpeed / mainSpeed);
+    private void advanceSubProjectiles() {
+        double subDistance = travelled * subSpeedRatio;
 
-        if (subDistance <= subRange && (sub1Alive || sub2Alive)) {
-            rotationAngle += rotationSpeed;
-
-            Vector up = new Vector(0, 1, 0);
-            if (Math.abs(mainDirection.getY()) > .9) {
-                up = new Vector(1, 0, 0);
-            }
-
-            Vector right = mainDirection.clone().crossProduct(up).normalize();
-            Vector normalUp = right.clone().crossProduct(mainDirection).normalize();
-
-            double cos = Math.cos(rotationAngle) * spiralRadius;
-            double sin = Math.sin(rotationAngle) * spiralRadius;
-
-            double lagDistance = axisDistance - subDistance;
-            Location subCenterLocation = axisLocation.clone().subtract(mainDirection.clone().multiply(lagDistance));
-
-            if (sub1Alive) {
-                Location subLoc1 = subCenterLocation.clone()
-                        .add(right.clone().multiply(cos))
-                        .add(normalUp.clone().multiply(sin));
-
-                subLoc1.getWorld().spawnParticle(Particle.SMALL_FLAME, subLoc1, 3, .02, .02, .02, .01);
-
-                if (checkCollision(subLoc1, subDamage, false, subCollisionRadius)) {
-                    sub1Alive = false;
-                }
-            }
-
-            if (sub2Alive) {
-                Location subLoc2 = subCenterLocation.clone()
-                        .add(right.clone().multiply(-cos))
-                        .add(normalUp.clone().multiply(-sin));
-
-                subLoc2.getWorld().spawnParticle(Particle.SMALL_FLAME, subLoc2, 3, .02, .02, .02, .01);
-
-                if (checkCollision(subLoc2, subDamage, false, subCollisionRadius)) {
-                    sub2Alive = false;
-                }
-            }
-        } else {
+        if (subDistance > subRange || (!sub1Alive && !sub2Alive)) {
             sub1Alive = false;
             sub2Alive = false;
+            return;
         }
+
+        rotationAngle += rotationSpeed;
+        double cos = Math.cos(rotationAngle) * spiralRadius;
+        double sin = Math.sin(rotationAngle) * spiralRadius;
+        double lagDistance = travelled - subDistance;
+        Location subCenterLocation = axisLocation.clone().subtract(mainDirection.clone().multiply(lagDistance));
+
+        if (sub1Alive && fireSubProjectile(subCenterLocation, cos, sin)) sub1Alive = false;
+        if (sub2Alive && fireSubProjectile(subCenterLocation, -cos, -sin)) sub2Alive = false;
+    }
+
+    private boolean fireSubProjectile(Location center, double cosOffset, double sinOffset) {
+        Location loc = center.clone().add(right.clone().multiply(cosOffset)).add(normalUp.clone().multiply(sinOffset));
+        loc.getWorld().spawnParticle(Particle.SMALL_FLAME, loc, 3, .02, .02, .02, .01);
+
+        return checkCollision(loc, subDamage, false, subCollisionRadius);
+    }
+
+    private boolean checkCollision(Location loc, double damage, boolean ignite, double collisionRadius) {
+        if (RegionProtection.isRegionProtected(this, loc)) return true;
+
+        Block block = loc.getBlock();
+        Material blockType = block.getType();
+        if (blockType.isSolid() || blockType == Material.WATER) {
+            if (blockType == Material.WATER) {
+                loc.getWorld().spawnParticle(Particle.POOF, loc, 5, .1, .1, .1, .05);
+                loc.getWorld().playSound(loc, Sound.BLOCK_FIRE_EXTINGUISH, .5f, 1.5f);
+            }
+
+            return true;
+        }
+
+        for (Entity entity : GeneralMethods.getEntitiesAroundPoint(loc, collisionRadius)) {
+            if (entity instanceof LivingEntity target && !entity.equals(player)) {
+                DamageHandler.damageEntity(target, damage, this);
+
+                if (ignite) target.setFireTicks(burningTime);
+
+                return true;
+            }
+        }
+
+        return false;
     }
 
     @Override
     public String getInstructions() {
-        return "Hold Sneak for " + CHARGE_DURATION / 1000.0 + " seconds to charge, then release to fire.";
+        return INSTRUCTIONS;
     }
 
     @Override
     public String getDescription() {
-        return """
-                FireTriad fires three projectiles that set the target on fire:
-                one central one flies straight and deals heavy damage,
-                while the other two spin around it in a spiral.
-                """;
+        return DESCRIPTION;
     }
 
     @Override
@@ -308,7 +285,7 @@ public class FireTriad extends FireAbility implements AddonAbility {
 
     @Override
     public long getCooldown() {
-        return this.cooldown;
+        return cooldown;
     }
 
     @Override
@@ -319,6 +296,11 @@ public class FireTriad extends FireAbility implements AddonAbility {
     @Override
     public Location getLocation() {
         return axisLocation != null ? axisLocation : player.getLocation();
+    }
+
+    @Override
+    public void load() {
+
     }
 
     @Override
@@ -333,6 +315,6 @@ public class FireTriad extends FireAbility implements AddonAbility {
 
     @Override
     public String getVersion() {
-        return "1.0.0";
+        return Korrium.getPlugin(Korrium.class).getPluginMeta().getVersion();
     }
 }

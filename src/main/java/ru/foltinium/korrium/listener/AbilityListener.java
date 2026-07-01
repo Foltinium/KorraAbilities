@@ -5,22 +5,41 @@ import com.projectkorra.projectkorra.ability.CoreAbility;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerAnimationEvent;
 import org.bukkit.event.player.PlayerToggleSneakEvent;
+import ru.foltinium.korrium.ability.airbending.AirCut;
+import ru.foltinium.korrium.ability.airbending.UpStream;
 import ru.foltinium.korrium.ability.firebending.FireTriad;
 
 public class AbilityListener implements Listener {
     @EventHandler
-    public void onSneak(PlayerToggleSneakEvent event) {
-        if (!event.isSneaking()) {
-            return;
-        }
+    public void onPlayerSneak(PlayerToggleSneakEvent event) {
+        if (!event.isSneaking()) return;
 
+        Player player = event.getPlayer();
+        BendingPlayer bPlayer = BendingPlayer.getBendingPlayer(player);
+
+        String boundAbility = bPlayer.getBoundAbilityName();
+
+        if (boundAbility == null || boundAbility.isEmpty()) return;
+
+        if (boundAbility.equalsIgnoreCase("FireTriad"))
+            if (!CoreAbility.hasAbility(player, FireTriad.class)) new FireTriad(player);
+        if (boundAbility.equalsIgnoreCase("UpStream"))
+            if (!CoreAbility.hasAbility(player, UpStream.class)) new UpStream(player);
+    }
+
+    @EventHandler
+    public void onPlayerSwing(PlayerAnimationEvent event) {
         Player player = event.getPlayer();
         BendingPlayer bPlayer = BendingPlayer.getBendingPlayer(player);
 
         if (bPlayer == null) return;
 
-        if (bPlayer.getBoundAbilityName().equalsIgnoreCase("FireTriad"))
-            if (!CoreAbility.hasAbility(player, FireTriad.class)) new FireTriad(player);
+        String boundAbility = bPlayer.getBoundAbilityName();
+
+        if (boundAbility == null || boundAbility.isEmpty()) return;
+
+        if (boundAbility.equalsIgnoreCase("AirCut")) new AirCut(player);
     }
 }

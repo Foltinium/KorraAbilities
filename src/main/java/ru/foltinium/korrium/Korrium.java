@@ -1,18 +1,22 @@
 package ru.foltinium.korrium;
 
 import com.projectkorra.projectkorra.ability.CoreAbility;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.plugin.java.JavaPlugin;
-import ru.foltinium.korrium.ability.firebending.FireTriad;
+import ru.foltinium.korrium.command.KorriumCommand;
+import ru.foltinium.korrium.config.ConfigManager;
 import ru.foltinium.korrium.listener.AbilityListener;
 
 public final class Korrium extends JavaPlugin {
 
     @Override
     public void onEnable() {
-        this.saveDefaultConfig();
-        FireTriad.initConfig(this.getConfig());
+        ConfigManager.init();
+
+        if (getCommand("korrium") != null) getCommand("korrium").setExecutor(new KorriumCommand());
+
         getServer().getPluginManager().registerEvents(new AbilityListener(), this);
         CoreAbility.registerPluginAbilities(this, "ru.foltinium.korrium.ability");
-        getLogger().info("Korrium enabled!");
+        getComponentLogger().info(MiniMessage.miniMessage().deserialize("<green><bold>Korrium</bold> enabled!</green>"));
     }
 }

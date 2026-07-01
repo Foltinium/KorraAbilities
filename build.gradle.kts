@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "ru.foltinium"
-version = "1.0.0"
+version = "1.1.0"
 
 repositories {
     mavenCentral()
@@ -21,19 +21,9 @@ java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)
 }
 
-tasks {
-
-    runServer {
-        minecraftVersion("1.21.11")
-
-        jvmArgs("-Xms2G", "-Xmx2G")
-    }
-
-    processResources {
-        val props = mapOf("version" to version)
-
-        filesMatching("plugin.yml") {
-            expand(props)
-        }
+tasks.processResources {
+    val pluginVersion = version.toString()
+    filesMatching("plugin.yml") {
+        expand("version" to pluginVersion)
     }
 }

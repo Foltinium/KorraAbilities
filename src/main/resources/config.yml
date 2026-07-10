@@ -1,78 +1,78 @@
 Korrium:
   Fire:
     FireTriad:
-      Description: "FireTriad выпускает три снаряда: один центральный летит прямо и наносит тяжёлый урон, два других вращаются вокруг него спиралью."
-      Instructions: "Зажмите Shift для зарядки, затем отпустите."
+      Description: "FireTriad is a powerful technique with three projectiles. The central projectile flies straight ahead, dealing significant damage and setting the target on fire, while two smaller projectiles spiral around it, damaging anything in their path."
+      Instructions: "Hold sneak to charge the ability. Release sneak to launch the projectiles forward."
       Cooldown: 10000
       ChargeDuration: 2000
-      # Центральный снаряд
-      Main:
+      MainProjectile:
         Damage: 2.0
-        # Максимальная дальность полёта центрального снаряда в блоках
+        # Maximum travel distance of the main projectile, in blocks
         Range: 30.0
-        # Скорость снаряда в блоках в секунду
+        # Projectile speed, in blocks per second
         Speed: 20.0
-        # Длительность поджога цели в тиках (20 тиков = 1 секунда)
+        # Duration the target is set on fire, in ticks (20 ticks = 1 second)
         BurningTime: 40
-        # Радиус коллизий снаряда в блоках
+        # Collision radius of the projectile, in blocks
         CollisionRadius: 0.5
-      # Спиральные снаряды
-      Sub:
+      SubProjectile:
         Damage: 1.0
         Range: 25.0
         Speed: 15.0
         CollisionRadius: 0.3
       Spiral:
-        # Радиус спирали вокруг центрального снаряда в блоках
+        # Radius of the spiral around the main projectile, in blocks
         Radius: 0.5
-        # Угловая скорость вращения спиральный снарядов в радианах за тик
+        # Angular speed of the spiral projectiles' rotation, in radians per tick
         RotationSpeed: 0.4
   Air:
     AirCut:
-      Description: "Воздушный порез — быстрый серп воздуха, летящий вперёд и отбрасывающий врагов."
-      Instructions: "Нажмите ЛКМ для броска."
+      Description: "AirCut sends out a sweeping crescent of air that flies forward, cutting and knocking back anything caught in its arc."
+      Instructions: "Left click to launch the crescent moon forward."
       Cooldown: 7000
       Damage: 1.5
       Range: 30.0
       Speed: 40.0
-      # Угол серпа в градусах
+      # Crescent arc angle, in degrees
       Arc: 90.0
-      # Угловой шаг между соседними лучами серпа в градусах
+      # Angular step between adjacent rays of the crescent, in degrees
       ArcIncrement: 8.0
-      # Начальный радиус дуги серпа в блоках
+      # Initial radius of the crescent's arc, in blocks
       CutRadius: 0.75
-      # Прирост радиуса серпа за каждый тик
+      # Radius growth per tick
       GrowthRate: 0.125
-      # Сила горизонтального отталкивания
+      # Horizontal knockback strength
       Knockback: 1.5
-      # Сила вертикального отталкивания
+      # Vertical knockback strength
       KnockbackY: 0.3
       CollisionRadius: 0.5
     UpStream:
-      Description: "Создаёт мощный восходящий поток воздуха, подбрасывающий вас вверх и затягивающий врагов у основания."
-      Instructions: "Зажмите Shift для зарядки потока. Удерживайте до полного взлёта!"
+      Description: "UpStream conjures a powerful updraft that launches you high into the air, pulling nearby entities toward its base as it rises."
+      Instructions: "Hold sneak to charge the updraft. Keep holding until you're launched into the air."
       Cooldown: 7000
       ChargeDuration: 1000
-      # Высота подброса игрока в блоках
+      # Height the player is launched to, in blocks
       LaunchHeight: 16.0
-      # Притягивать ли ближайших существ при активации способности
-      PullEntities: true
-      # Радиус притяжения существ и появления частиц зарядки в блоках
-      PullRadius: 6.0
-      # Горизонтальная сила притяжения существ при активации подброса
-      PullStrength: 0.65
-      # Вертикальная сила подбрасывания притянутых существ
-      PullVerticalLift: 0.25
-      # Разрешать ли активацию только стоя на блоках
+      Pull:
+        # Whether nearby entities are pulled in when the ability activates
+        PullEntities: true
+        # Radius for pulling entities and spawning charge particles, in blocks
+        Radius: 6.0
+        # Horizontal pull strength applied to entities on launch
+        Strength: 0.65
+        # Vertical lift applied to pulled entities
+        VerticalLift: 0.25
+      # Whether the ability can only be activated while standing on solid ground
       OnlyOnGround: true
-      # Применять ли эффект медленного падения после завершения полёта
-      ApplySlowFalling: false
-      # Длительность эффекта медленного падения в тиках (20 тиков = 1 секунда)
-      SlowFallingDuration: 60
-      # Уровень эффекта медленного падения (0 = первый уровень)
-      SlowFallingAmplifier: 0
-      # Аварийное ограничение длительности полёта в миллисекундах
-      # Отключает способность, если игрок не начал падать по истечении времени
+      SlowFalling:
+        # Whether Slow Falling is applied once the flight ends
+        ApplySlowFalling: false
+        # Duration of the Slow Falling effect, in ticks
+        Duration: 60
+        # Amplifier level of the Slow Falling effect (0 = level I)
+        Amplifier: 0
+      # Emergency flight duration limit, in milliseconds
+      # Cancels the ability if the player hasn't started falling by the time it elapses
       FlightSafetyTimeout: 3000
       # Количество частиц, появляющихся за тик во время зарядки
       ChargeParticleCount: 3
@@ -88,3 +88,19 @@ Korrium:
       FlightParticleRadius: 0.6
       # Случайное горизонтальное отклонение частиц полёта (0 = строго вверх)
       FlightParticleRandomness: 0.15
+      ChargeParticle:
+        # Number of particles spawn per tick while charging
+        Count: 3
+        # Speed at which charge particles move toward the player
+        Speed: 0.25
+        # Random deviation of charge particle direction (0 = straight toward the player)
+        Randomness: 0.1
+      FlightParticle:
+        # Number of particles spawn per tick during flight
+        Count: 3
+        # Upward speed of flight particles
+        Speed: 0.45
+        # Spread radius of flight particles around the player, in blocks
+        Radius: 0.6
+        # Random horizontal deviation of flight particles (0 = straight up)
+        Randomness: 0.15

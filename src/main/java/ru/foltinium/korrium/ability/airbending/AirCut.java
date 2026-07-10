@@ -24,6 +24,8 @@ import java.util.List;
 import java.util.Set;
 
 public class AirCut extends AirAbility implements AddonAbility {
+    private static final String path = "Korrium.Air.AirCut.";
+
     private static String DESCRIPTION;
     private static String INSTRUCTIONS;
 
@@ -74,24 +76,24 @@ public class AirCut extends AirAbility implements AddonAbility {
     }
 
     public static void initTexts(FileConfiguration config) {
-        DESCRIPTION = config.getString("Korrium.Air.AirCut.Description");
-        INSTRUCTIONS = config.getString("Korrium.Air.AirCut.Instructions");
+        DESCRIPTION = config.getString(path + "Description");
+        INSTRUCTIONS = config.getString(path + "Instructions");
     }
 
     private void setFields() {
         FileConfiguration config = ConfigManager.getConfig();
 
-        cooldown = config.getLong("Korrium.Air.AirCut.Cooldown");
-        damage = config.getDouble("Korrium.Air.AirCut.Damage");
-        range = config.getDouble("Korrium.Air.AirCut.Range");
-        speed = config.getDouble("Korrium.Air.AirCut.Speed") * (ProjectKorra.time_step / 1000.0);
-        arc = config.getDouble("Korrium.Air.AirCut.Arc");
-        arcIncrement = config.getDouble("Korrium.Air.AirCut.ArcIncrement");
-        cutRadius = config.getDouble("Korrium.Air.AirCut.CutRadius");
-        growthRate = config.getDouble("Korrium.Air.AirCut.GrowthRate");
-        knockback = config.getDouble("Korrium.Air.AirCut.Knockback");
-        knockbackY = config.getDouble("Korrium.Air.AirCut.KnockbackY");
-        collisionRadius = config.getDouble("Korrium.Air.AirCut.CollisionRadius");
+        cooldown = config.getLong(path + "Cooldown");
+        damage = config.getDouble(path + "Damage");
+        range = config.getDouble(path + "Range");
+        speed = config.getDouble(path + "Speed") * (ProjectKorra.time_step / 1000.0);
+        arc = config.getDouble(path + "Arc");
+        arcIncrement = config.getDouble(path + "ArcIncrement");
+        cutRadius = config.getDouble(path + "CutRadius");
+        growthRate = config.getDouble(path + "GrowthRate");
+        knockback = config.getDouble(path + "Knockback");
+        knockbackY = config.getDouble(path + "KnockbackY");
+        collisionRadius = config.getDouble(path + "CollisionRadius");
     }
 
     private void initCuts(Player player) {

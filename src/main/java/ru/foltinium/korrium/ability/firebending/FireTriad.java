@@ -21,6 +21,8 @@ import ru.foltinium.korrium.Korrium;
 import ru.foltinium.korrium.config.ConfigManager;
 
 public class FireTriad extends FireAbility implements AddonAbility {
+    private static final String path = "Korrium.Fire.FireTriad.";
+
     private static final long MS_PER_TICK = 50L;
     private static final double VERTICAL_THRESHOLD = 0.9;
 
@@ -86,31 +88,31 @@ public class FireTriad extends FireAbility implements AddonAbility {
     }
 
     public static void initTexts(FileConfiguration config) {
-        DESCRIPTION = config.getString("Korrium.Fire.FireTriad.Description");
-        INSTRUCTIONS = config.getString("Korrium.Fire.FireTriad.Instructions");
+        DESCRIPTION = config.getString(path + "Description");
+        INSTRUCTIONS = config.getString(path + "Instructions");
     }
 
     private void setFields() {
         FileConfiguration config = ConfigManager.getConfig();
 
-        cooldown = config.getLong("Korrium.Fire.FireTriad.Cooldown");
-        chargeDuration = config.getLong("Korrium.Fire.FireTriad.ChargeDuration");
+        cooldown = config.getLong(path + "Cooldown");
+        chargeDuration = config.getLong(path + "ChargeDuration");
 
-        mainRange = config.getDouble("Korrium.Fire.FireTriad.Main.Range");
-        mainSpeed = config.getDouble("Korrium.Fire.FireTriad.Main.Speed") * (ProjectKorra.time_step / 1000.0);
-        burningTime = config.getInt("Korrium.Fire.FireTriad.Main.BurningTime");
-        mainCollisionRadius = config.getDouble("Korrium.Fire.FireTriad.Main.CollisionRadius");
+        mainRange = config.getDouble(path + "MainProjectile.Range");
+        mainSpeed = config.getDouble(path + "MainProjectile.Speed") * (ProjectKorra.time_step / 1000.0);
+        burningTime = config.getInt(path + "MainProjectile.BurningTime");
+        mainCollisionRadius = config.getDouble(path + "MainProjectile.CollisionRadius");
 
-        subRange = config.getDouble("Korrium.Fire.FireTriad.Sub.Range");
-        subSpeed = config.getDouble("Korrium.Fire.FireTriad.Sub.Speed") * (ProjectKorra.time_step / 1000.0);
-        subCollisionRadius = config.getDouble("Korrium.Fire.FireTriad.Sub.CollisionRadius");
+        subRange = config.getDouble(path + "SubProjectile.Range");
+        subSpeed = config.getDouble(path + "SubProjectile.Speed") * (ProjectKorra.time_step / 1000.0);
+        subCollisionRadius = config.getDouble(path + "SubProjectile.CollisionRadius");
 
-        spiralRadius = config.getDouble("Korrium.Fire.FireTriad.Spiral.Radius");
-        rotationSpeed = config.getDouble("Korrium.Fire.FireTriad.Spiral.RotationSpeed");
+        spiralRadius = config.getDouble(path + "Spiral.Radius");
+        rotationSpeed = config.getDouble(path + "Spiral.RotationSpeed");
 
         double dayFactor = getDayFactor();
-        mainDamage = config.getDouble("Korrium.Fire.FireTriad.Main.Damage") * dayFactor;
-        subDamage = config.getDouble("Korrium.Fire.FireTriad.Sub.Damage") * dayFactor;
+        mainDamage = config.getDouble(path + "MainProjectile.Damage") * dayFactor;
+        subDamage = config.getDouble(path + "SubProjectile.Damage") * dayFactor;
 
         long mainDuration = (long) ((mainRange / mainSpeed) * MS_PER_TICK);
         long subDuration = (long) ((subRange / subSpeed) * MS_PER_TICK);

@@ -16,6 +16,8 @@ import ru.foltinium.korrium.Korrium;
 import ru.foltinium.korrium.config.ConfigManager;
 
 public class UpStream extends AirAbility implements AddonAbility {
+    private static final String path = "Korrium.Air.UpStream.";
+
     private static final double FALLING_VELOCITY_THRESHOLD = -0.05;
     private static final double HEIGHT_BUFFER = 0.5;
     private static final double MAX_VELOCITY_MULTIPLIER = 3.0;
@@ -76,34 +78,38 @@ public class UpStream extends AirAbility implements AddonAbility {
     }
 
     public static void initTexts(FileConfiguration config) {
-        DESCRIPTION = config.getString("Korrium.Air.UpStream.Description");
-        INSTRUCTIONS = config.getString("Korrium.Air.UpStream.Instructions");
+        DESCRIPTION = config.getString(path + "Description");
+        INSTRUCTIONS = config.getString(path + "Instructions");
     }
 
     private void setFields() {
         FileConfiguration config = ConfigManager.getConfig();
 
-        cooldown = config.getLong("Korrium.Air.UpStream.Cooldown");
-        chargeDuration = config.getLong("Korrium.Air.UpStream.ChargeDuration");
-        launchHeight = config.getDouble("Korrium.Air.UpStream.LaunchHeight");
-        pullEntities = config.getBoolean("Korrium.Air.UpStream.PullEntities");
-        pullRadius = config.getDouble("Korrium.Air.UpStream.PullRadius");
-        pullStrength = config.getDouble("Korrium.Air.UpStream.PullStrength");
-        pullVerticalLift = config.getDouble("Korrium.Air.UpStream.PullVerticalLift");
-        onlyOnGround = config.getBoolean("Korrium.Air.UpStream.OnlyOnGround");
-        applySlowFalling = config.getBoolean("Korrium.Air.UpStream.ApplySlowFalling");
-        slowFallingDuration = config.getInt("Korrium.Air.UpStream.SlowFallingDuration");
-        slowFallingAmplifier = config.getInt("Korrium.Air.UpStream.SlowFallingAmplifier");
-        flightSafetyTimeout = config.getLong("Korrium.Air.UpStream.FlightSafetyTimeout");
+        cooldown = config.getLong(path + "Cooldown");
+        chargeDuration = config.getLong(path + "ChargeDuration");
+        launchHeight = config.getDouble(path + "LaunchHeight");
 
-        chargeParticleCount = config.getInt("Korrium.Air.UpStream.ChargeParticleCount");
-        chargeParticleSpeed = config.getDouble("Korrium.Air.UpStream.ChargeParticleSpeed");
-        chargeParticleRandomness = config.getDouble("Korrium.Air.UpStream.ChargeParticleRandomness");
+        pullEntities = config.getBoolean(path + "Pull.PullEntities");
+        pullRadius = config.getDouble(path + "Pull.Radius");
+        pullStrength = config.getDouble(path + "Pull.Strength");
+        pullVerticalLift = config.getDouble(path + "Pull.VerticalLift");
 
-        flightParticleCount = config.getInt("Korrium.Air.UpStream.FlightParticleCount");
-        flightParticleSpeed = config.getDouble("Korrium.Air.UpStream.FlightParticleSpeed");
-        flightParticleRadius = config.getDouble("Korrium.Air.UpStream.FlightParticleRadius");
-        flightParticleRandomness = config.getDouble("Korrium.Air.UpStream.FlightParticleRandomness");
+        onlyOnGround = config.getBoolean(path + "OnlyOnGround");
+
+        applySlowFalling = config.getBoolean(path + "SlowFalling.ApplySlowFalling");
+        slowFallingDuration = config.getInt(path + "SlowFalling.Duration");
+        slowFallingAmplifier = config.getInt(path + "SlowFalling.Amplifier");
+
+        flightSafetyTimeout = config.getLong(path + "FlightSafetyTimeout");
+
+        chargeParticleCount = config.getInt(path + "ChargeParticle.Count");
+        chargeParticleSpeed = config.getDouble(path + "ChargeParticle.Speed");
+        chargeParticleRandomness = config.getDouble(path + "ChargeParticle.Randomness");
+
+        flightParticleCount = config.getInt(path + "FlightParticle.Count");
+        flightParticleSpeed = config.getDouble(path + "FlightParticle.Speed");
+        flightParticleRadius = config.getDouble(path + "FlightParticle.Radius");
+        flightParticleRandomness = config.getDouble(path + "FlightParticle.Randomness");
     }
 
     @Override

@@ -2,6 +2,7 @@ package ru.foltinium.korrium.config;
 
 import org.bukkit.configuration.file.FileConfiguration;
 import ru.foltinium.korrium.ability.airbending.AirCut;
+import ru.foltinium.korrium.ability.airbending.AirDisc;
 import ru.foltinium.korrium.ability.airbending.UpStream;
 import ru.foltinium.korrium.ability.firebending.FireTriad;
 
@@ -33,5 +34,6 @@ public class ConfigManager {
         FireTriad.initTexts(config);
         AirCut.initTexts(config);
         UpStream.initTexts(config);
+        AirDisc.initTexts(config);
     }
 }

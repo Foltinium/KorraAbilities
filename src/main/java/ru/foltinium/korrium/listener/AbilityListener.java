@@ -8,6 +8,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerAnimationEvent;
 import org.bukkit.event.player.PlayerToggleSneakEvent;
 import ru.foltinium.korrium.ability.airbending.AirCut;
+import ru.foltinium.korrium.ability.airbending.AirDisc;
 import ru.foltinium.korrium.ability.airbending.UpStream;
 import ru.foltinium.korrium.ability.firebending.FireTriad;
 
@@ -41,5 +42,6 @@ public class AbilityListener implements Listener {
         if (boundAbility == null || boundAbility.isEmpty()) return;
 
         if (boundAbility.equalsIgnoreCase("AirCut")) new AirCut(player);
+        if (boundAbility.equalsIgnoreCase("AirDisc")) new AirDisc(player);
     }
 }

@@ -74,20 +74,6 @@ Korrium:
       # Emergency flight duration limit, in milliseconds
       # Cancels the ability if the player hasn't started falling by the time it elapses
       FlightSafetyTimeout: 3000
-      # Количество частиц, появляющихся за тик во время зарядки
-      ChargeParticleCount: 3
-      # Скорость движения частиц зарядки к игроку
-      ChargeParticleSpeed: 0.25
-      # Случайное отклонение нарпавления частиц зарядки (0 = строго к игроку)
-      ChargeParticleRandomness: 0.1
-      # Количество частиц, появляющихся за тик во время полёта
-      FlightParticleCount: 3
-      # Скорость движения частиц полёта вверх
-      FlightParticleSpeed: 0.45
-      # Радиус разброса частиц полёта вокруг игрока в блоках
-      FlightParticleRadius: 0.6
-      # Случайное горизонтальное отклонение частиц полёта (0 = строго вверх)
-      FlightParticleRandomness: 0.15
       ChargeParticle:
         # Number of particles spawn per tick while charging
         Count: 3
@@ -104,3 +90,16 @@ Korrium:
         Radius: 0.6
         # Random horizontal deviation of flight particles (0 = straight up)
         Randomness: 0.15
+    AirDisc:
+      Description: "AirDisc launches a spinning disc of compressed air that flies forward, curving to follow your line of sight, and deals damage with knockback to anything it strikes before dissipating on impact."
+      Instructions: "(Launch) Left click to release the disc forward.\n(Steer, if enabled) Keep your target in sight — the disc will gradually curve its course to follow your gaze while in flight."
+      Cooldown: 5000
+      Damage: 1.5
+      Range: 16.0
+      Speed: 16.0
+      Knockback: 0.8
+      # Radius of the disc's visual particles, in blocks
+      Size: 0.8
+      # Whether the disc follows the player's line of sight during flight
+      Controllable: true
+      CollisionRadius: 0.8

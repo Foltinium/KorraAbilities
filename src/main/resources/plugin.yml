@@ -10,3 +10,16 @@ commands:
   korrium:
     description: Основная команда плагина Korrium
     usage: /korrium <reload>
+permissions:
+  bending.ability.AirCut:
+    description: Allows you to use the AirCut ability
+    default: true
+  bending.ability.AirDisc:
+    description: Allows you to use the AirDisc ability
+    default: true
+  bending.ability.UpStream:
+    description: Allows you to use the UpStream ability
+    default: true
+  bending.ability.FireTriad:
+    description: Allows you to use the FireTriad ability
+    default: true

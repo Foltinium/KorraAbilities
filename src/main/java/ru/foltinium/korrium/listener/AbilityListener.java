@@ -10,6 +10,7 @@ import org.bukkit.event.player.PlayerToggleSneakEvent;
 import ru.foltinium.korrium.ability.airbending.AirCut;
 import ru.foltinium.korrium.ability.airbending.AirDisc;
 import ru.foltinium.korrium.ability.airbending.UpStream;
+import ru.foltinium.korrium.ability.earthbending.EarthSpike;
 import ru.foltinium.korrium.ability.firebending.FireTriad;
 
 public class AbilityListener implements Listener {
@@ -28,6 +29,8 @@ public class AbilityListener implements Listener {
             if (!CoreAbility.hasAbility(player, FireTriad.class)) new FireTriad(player);
         if (boundAbility.equalsIgnoreCase("UpStream"))
             if (!CoreAbility.hasAbility(player, UpStream.class)) new UpStream(player);
+        if (boundAbility.equalsIgnoreCase("EarthSpike"))
+            if (!CoreAbility.hasAbility(player, EarthSpike.class)) new EarthSpike(player);
     }
 
     @EventHandler
@@ -43,5 +46,6 @@ public class AbilityListener implements Listener {
 
         if (boundAbility.equalsIgnoreCase("AirCut")) new AirCut(player);
         if (boundAbility.equalsIgnoreCase("AirDisc")) new AirDisc(player);
+        if (boundAbility.equalsIgnoreCase("EarthSpike")) EarthSpike.launch(player);
     }
 }

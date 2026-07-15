@@ -11,6 +11,12 @@ commands:
     description: Основная команда плагина Korrium
     usage: /korrium <reload>
 permissions:
+  bending.ability.EarthSpike:
+    description: Allows you to use the EarthSpike ability
+    default: true
+  bending.ability.FireTriad:
+    description: Allows you to use the FireTriad ability
+    default: true
   bending.ability.AirCut:
     description: Allows you to use the AirCut ability
     default: true
@@ -19,7 +25,4 @@ permissions:
     default: true
   bending.ability.UpStream:
     description: Allows you to use the UpStream ability
-    default: true
-  bending.ability.FireTriad:
-    description: Allows you to use the FireTriad ability
     default: true

@@ -128,3 +128,23 @@ Korrium:
       Size: 0.8
       Controllable: true
       CollisionRadius: 0.8
+    AirFist:
+      Description: "A short burst of compressed air released with a punch, knocking the target back and leaving them disoriented and slowed."
+      Instructions: "\n(Charge) Left click to summon a burst of air at your fist.\n(Strike) Land a hit on your target to release it.\n(Swap hand) Sneak to move the charge to your other hand."
+      Cooldown: 4000
+      Damage: 1.5
+      SelfPush: 1.0
+      Knockback: 1.5
+      KnockbackY: 0.2
+      Particles:
+        HandCount: 1
+        HitCount: 10
+      Effects:
+        Nausea:
+          Enabled: true
+          Amplifier: 1
+          Duration: 60
+        Slowness:
+          Enabled: true
+          Amplifier: 1
+          Duration: 40

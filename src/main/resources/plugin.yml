@@ -26,3 +26,6 @@ permissions:
   bending.ability.UpStream:
     description: Allows you to use the UpStream ability
     default: true
+  bending.ability.AirFist:
+    description: Allows you to use the AirFist ability
+    default: true

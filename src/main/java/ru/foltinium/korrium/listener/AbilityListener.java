@@ -2,13 +2,17 @@ package ru.foltinium.korrium.listener;
 
 import com.projectkorra.projectkorra.BendingPlayer;
 import com.projectkorra.projectkorra.ability.CoreAbility;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerAnimationEvent;
 import org.bukkit.event.player.PlayerToggleSneakEvent;
 import ru.foltinium.korrium.ability.airbending.AirCut;
 import ru.foltinium.korrium.ability.airbending.AirDisc;
+import ru.foltinium.korrium.ability.airbending.AirFist;
 import ru.foltinium.korrium.ability.airbending.UpStream;
 import ru.foltinium.korrium.ability.earthbending.EarthSpike;
 import ru.foltinium.korrium.ability.firebending.FireTriad;
@@ -19,6 +23,12 @@ public class AbilityListener implements Listener {
         if (!event.isSneaking()) return;
 
         Player player = event.getPlayer();
+
+        if (CoreAbility.hasAbility(player, AirFist.class)) {
+            AirFist.swapHands(player);
+            return;
+        }
+
         BendingPlayer bPlayer = BendingPlayer.getBendingPlayer(player);
 
         String boundAbility = bPlayer.getBoundAbilityName();
@@ -47,5 +57,20 @@ public class AbilityListener implements Listener {
         if (boundAbility.equalsIgnoreCase("AirCut")) new AirCut(player);
         if (boundAbility.equalsIgnoreCase("AirDisc")) new AirDisc(player);
         if (boundAbility.equalsIgnoreCase("EarthSpike")) EarthSpike.launch(player);
+        if (boundAbility.equalsIgnoreCase("AirFist")) new AirFist(player);
+    }
+
+    @EventHandler
+    public void onPlayerHit(EntityDamageByEntityEvent event) {
+        if (event.getCause() != EntityDamageEvent.DamageCause.ENTITY_ATTACK) return;
+        if (!(event.getDamager() instanceof Player player)) return;
+        if (!(event.getEntity() instanceof LivingEntity target)) return;
+
+        AirFist airFist = CoreAbility.getAbility(player, AirFist.class);
+
+        if (airFist == null) return;
+
+        event.setCancelled(true);
+        airFist.punch(target);
     }
 }

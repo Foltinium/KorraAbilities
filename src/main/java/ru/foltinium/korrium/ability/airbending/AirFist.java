@@ -15,13 +15,11 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.Vector;
 import ru.foltinium.korrium.Korrium;
+import ru.foltinium.korrium.ability.KorriumAbilityMeta;
 import ru.foltinium.korrium.config.ConfigManager;
 
-public class AirFist extends AirAbility implements AddonAbility {
+public class AirFist extends AirAbility implements AddonAbility, KorriumAbilityMeta {
     private static final String path = "Korrium.Air.AirFist.";
-
-    private static String DESCRIPTION;
-    private static String INSTRUCTIONS;
 
     private Boolean particlesInMainHand = null;
 
@@ -55,12 +53,7 @@ public class AirFist extends AirAbility implements AddonAbility {
         setFields();
         start();
 
-        player.getWorld().playSound(player.getLocation(), Sound.ENTITY_BREEZE_CHARGE, 1.0f, 0.6f);
-    }
-
-    public static void initTexts(FileConfiguration config) {
-        DESCRIPTION = config.getString(path + "Description");
-        INSTRUCTIONS = config.getString(path + "Instructions");
+        player.getWorld().playSound(player.getLocation(), Sound.ENTITY_BREEZE_CHARGE, 1.0f, 0.8f);
     }
 
     private void setFields() {
@@ -125,19 +118,19 @@ public class AirFist extends AirAbility implements AddonAbility {
         if (slownessEnabled) target.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, slownessDuration, slownessAmplifier, false, false));
 
         playAirbendingParticles(target.getLocation().add(0, 1, 0), hitParticleCount, 0.3, 0.5, 0.3);
-        target.getWorld().playSound(target.getLocation(), Sound.ENTITY_BREEZE_CHARGE, 1.0f, 1.8f);
+        target.getWorld().playSound(target.getLocation(), Sound.ENTITY_BREEZE_HURT, 1.0f, 1.7f);
 
         bPlayer.addCooldown(this);
     }
 
     @Override
     public String getInstructions() {
-        return INSTRUCTIONS;
+        return KorriumAbilityMeta.super.getInstructions();
     }
 
     @Override
     public String getDescription() {
-        return DESCRIPTION;
+        return KorriumAbilityMeta.super.getDescription();
     }
 
     @Override
@@ -175,11 +168,11 @@ public class AirFist extends AirAbility implements AddonAbility {
 
     @Override
     public String getAuthor() {
-        return "Foltinium";
+        return Korrium.dev;
     }
 
     @Override
     public String getVersion() {
-        return Korrium.getPlugin(Korrium.class).getPluginMeta().getVersion();
+        return Korrium.version;
     }
 }

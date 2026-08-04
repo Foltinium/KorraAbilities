@@ -16,28 +16,15 @@ public class ConfigManager {
 
     public static void init() {
         configFile = new Config("config.yml");
-        loadAbilitiesConfig();
     }
 
     public static void reload() {
         configFile.reload();
-        loadAbilitiesConfig();
     }
 
     public static FileConfiguration getConfig() {
         if (configFile == null) throw new IllegalStateException("ConfigManager not initialized — call init() first");
 
         return configFile.get();
-    }
-
-    private static void loadAbilitiesConfig() {
-        FileConfiguration config = getConfig();
-
-        FireTriad.initTexts(config);
-        AirCut.initTexts(config);
-        UpStream.initTexts(config);
-        AirDisc.initTexts(config);
-        EarthSpike.initTexts(config);
-        AirFist.initTexts(config);
     }
 }

@@ -18,16 +18,14 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 import ru.foltinium.korrium.Korrium;
+import ru.foltinium.korrium.ability.KorriumAbilityMeta;
 import ru.foltinium.korrium.config.ConfigManager;
 
-public class FireTriad extends FireAbility implements AddonAbility {
+public class FireTriad extends FireAbility implements AddonAbility, KorriumAbilityMeta {
     private static final String path = "Korrium.Fire.FireTriad.";
 
     private static final long MS_PER_TICK = 50L;
     private static final double VERTICAL_THRESHOLD = 0.9;
-
-    private static String DESCRIPTION;
-    private static String INSTRUCTIONS;
 
     private boolean isCharged;
     private boolean isFired;
@@ -85,11 +83,6 @@ public class FireTriad extends FireAbility implements AddonAbility {
 
         chargeStartTime = System.currentTimeMillis();
         start();
-    }
-
-    public static void initTexts(FileConfiguration config) {
-        DESCRIPTION = config.getString(path + "Description");
-        INSTRUCTIONS = config.getString(path + "Instructions");
     }
 
     private void setFields() {
@@ -267,12 +260,12 @@ public class FireTriad extends FireAbility implements AddonAbility {
 
     @Override
     public String getInstructions() {
-        return INSTRUCTIONS;
+        return KorriumAbilityMeta.super.getInstructions();
     }
 
     @Override
     public String getDescription() {
-        return DESCRIPTION;
+        return KorriumAbilityMeta.super.getDescription();
     }
 
     @Override
@@ -312,11 +305,11 @@ public class FireTriad extends FireAbility implements AddonAbility {
 
     @Override
     public String getAuthor() {
-        return "Foltinium";
+        return Korrium.dev;
     }
 
     @Override
     public String getVersion() {
-        return Korrium.getPlugin(Korrium.class).getPluginMeta().getVersion();
+        return Korrium.version;
     }
 }

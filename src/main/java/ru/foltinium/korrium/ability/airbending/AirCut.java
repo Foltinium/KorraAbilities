@@ -15,6 +15,7 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 import ru.foltinium.korrium.Korrium;
+import ru.foltinium.korrium.ability.KorriumAbilityMeta;
 import ru.foltinium.korrium.config.ConfigManager;
 
 import java.util.ArrayList;
@@ -23,11 +24,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
-public class AirCut extends AirAbility implements AddonAbility {
+public class AirCut extends AirAbility implements AddonAbility, KorriumAbilityMeta {
     private static final String path = "Korrium.Air.AirCut.";
-
-    private static String DESCRIPTION;
-    private static String INSTRUCTIONS;
 
     private final List<Cut> cuts = new ArrayList<>();
     private final Set<LivingEntity> damagedEntities = new HashSet<>();
@@ -73,11 +71,6 @@ public class AirCut extends AirAbility implements AddonAbility {
         start();
 
         if (!isRemoved()) bPlayer.addCooldown(this);
-    }
-
-    public static void initTexts(FileConfiguration config) {
-        DESCRIPTION = config.getString(path + "Description");
-        INSTRUCTIONS = config.getString(path + "Instructions");
     }
 
     private void setFields() {
@@ -197,13 +190,13 @@ public class AirCut extends AirAbility implements AddonAbility {
     }
 
     @Override
-    public String getInstructions() {
-        return INSTRUCTIONS;
+    public String getDescription() {
+        return KorriumAbilityMeta.super.getDescription();
     }
 
     @Override
-    public String getDescription() {
-        return DESCRIPTION;
+    public String getInstructions() {
+        return KorriumAbilityMeta.super.getInstructions();
     }
 
     @Override
@@ -241,12 +234,12 @@ public class AirCut extends AirAbility implements AddonAbility {
 
     @Override
     public String getAuthor() {
-        return "Foltinium";
+        return Korrium.dev;
     }
 
     @Override
     public String getVersion() {
-        return Korrium.getPlugin(Korrium.class).getPluginMeta().getVersion();
+        return Korrium.version;
     }
 
     private static class Cut {

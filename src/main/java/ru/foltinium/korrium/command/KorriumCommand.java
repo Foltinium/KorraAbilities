@@ -12,14 +12,14 @@ public class KorriumCommand implements CommandExecutor {
         if (args.length > 0 && args[0].equalsIgnoreCase("reload")) {
             if (sender.hasPermission("korrium.command.reload") || sender.isOp()) {
                 ConfigManager.reload();
-                sender.sendMessage("§a[Korrium] Конфигурация успешно перезагружена!");
+                sender.sendMessage("§a[Korrium] Configuration successfully reloaded!");
             } else {
-                sender.sendMessage("§cУ вас нет прав для использования этой команды.");
+                sender.sendMessage("§cYou do not have permission to use this command.");
             }
             return true;
         }
 
-        sender.sendMessage("§eИспользование: /korrium reload");
+        sender.sendMessage("§eUsage: /korrium reload");
         return true;
     }
 }

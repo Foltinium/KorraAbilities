@@ -15,13 +15,11 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 import ru.foltinium.korrium.Korrium;
+import ru.foltinium.korrium.ability.KorriumAbilityMeta;
 import ru.foltinium.korrium.config.ConfigManager;
 
-public class AirDisc extends AirAbility implements AddonAbility {
+public class AirDisc extends AirAbility implements AddonAbility, KorriumAbilityMeta {
     private static final String path = "Korrium.Air.AirDisc.";
-
-    private static String DESCRIPTION;
-    private static String INSTRUCTIONS;
 
     private Location location;
     private Vector direction;
@@ -57,11 +55,6 @@ public class AirDisc extends AirAbility implements AddonAbility {
         start();
 
         if (!isRemoved()) bPlayer.addCooldown(this);
-    }
-
-    public static void initTexts(FileConfiguration config) {
-        DESCRIPTION = config.getString(path + "Description");
-        INSTRUCTIONS = config.getString(path + "Instructions");
     }
 
     private void setFields() {
@@ -153,12 +146,12 @@ public class AirDisc extends AirAbility implements AddonAbility {
 
     @Override
     public String getInstructions() {
-        return INSTRUCTIONS;
+        return KorriumAbilityMeta.super.getInstructions();
     }
 
     @Override
     public String getDescription() {
-        return DESCRIPTION;
+        return KorriumAbilityMeta.super.getDescription();
     }
 
     @Override
@@ -196,11 +189,11 @@ public class AirDisc extends AirAbility implements AddonAbility {
 
     @Override
     public String getAuthor() {
-        return "Foltinium";
+        return Korrium.dev;
     }
 
     @Override
     public String getVersion() {
-        return Korrium.getPlugin(Korrium.class).getPluginMeta().getVersion();
+        return Korrium.version;
     }
 }

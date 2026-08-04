@@ -20,6 +20,7 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 import ru.foltinium.korrium.Korrium;
+import ru.foltinium.korrium.ability.KorriumAbilityMeta;
 import ru.foltinium.korrium.config.ConfigManager;
 
 import java.util.ArrayList;
@@ -27,14 +28,11 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-public class EarthSpike extends EarthAbility implements AddonAbility {
+public class EarthSpike extends EarthAbility implements AddonAbility, KorriumAbilityMeta {
     private static final String path = "Korrium.Earth.EarthSpike.";
 
     private static final double GRAVITY = 0.08;
     private static final double DRAG = 0.98;
-
-    private static String DESCRIPTION;
-    private static String INSTRUCTIONS;
 
     public enum Phase {
         CHARGING, RISEN, LAUNCHED
@@ -93,11 +91,6 @@ public class EarthSpike extends EarthAbility implements AddonAbility {
         chargeStartTime = System.currentTimeMillis();
 
         start();
-    }
-
-    public static void initTexts(FileConfiguration config) {
-        DESCRIPTION = config.getString(path + "Description");
-        INSTRUCTIONS = config.getString(path + "Instructions");
     }
 
     private void setFields() {
@@ -361,12 +354,12 @@ public class EarthSpike extends EarthAbility implements AddonAbility {
 
     @Override
     public String getInstructions() {
-        return INSTRUCTIONS;
+        return KorriumAbilityMeta.super.getInstructions();
     }
 
     @Override
     public String getDescription() {
-        return DESCRIPTION;
+        return KorriumAbilityMeta.super.getDescription();
     }
 
     @Override
@@ -404,11 +397,11 @@ public class EarthSpike extends EarthAbility implements AddonAbility {
 
     @Override
     public String getAuthor() {
-        return "Foltinium";
+        return Korrium.dev;
     }
 
     @Override
     public String getVersion() {
-        return Korrium.getPlugin(Korrium.class).getPluginMeta().getVersion();
+        return Korrium.version;
     }
 }

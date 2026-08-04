@@ -13,9 +13,10 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.Vector;
 import ru.foltinium.korrium.Korrium;
+import ru.foltinium.korrium.ability.KorriumAbilityMeta;
 import ru.foltinium.korrium.config.ConfigManager;
 
-public class UpStream extends AirAbility implements AddonAbility {
+public class UpStream extends AirAbility implements AddonAbility, KorriumAbilityMeta {
     private static final String path = "Korrium.Air.UpStream.";
 
     private static final double FALLING_VELOCITY_THRESHOLD = -0.05;
@@ -31,9 +32,6 @@ public class UpStream extends AirAbility implements AddonAbility {
     private static final double MIN_PULL_DISTANCE_SQUARED = 0.05;
     private static final double GROUND_CHECK_RADIUS = 0.3;
     private static final double GROUND_CHECK_Y_OFFSET = -0.01;
-
-    private static String DESCRIPTION;
-    private static String INSTRUCTIONS;
 
     private long cooldown;
     private long chargeDuration;
@@ -75,11 +73,6 @@ public class UpStream extends AirAbility implements AddonAbility {
         launchLocation = player.getLocation().clone();
 
         start();
-    }
-
-    public static void initTexts(FileConfiguration config) {
-        DESCRIPTION = config.getString(path + "Description");
-        INSTRUCTIONS = config.getString(path + "Instructions");
     }
 
     private void setFields() {
@@ -275,12 +268,12 @@ public class UpStream extends AirAbility implements AddonAbility {
 
     @Override
     public String getInstructions() {
-        return INSTRUCTIONS;
+        return KorriumAbilityMeta.super.getInstructions();
     }
 
     @Override
     public String getDescription() {
-        return DESCRIPTION;
+        return KorriumAbilityMeta.super.getDescription();
     }
 
     @Override
@@ -318,11 +311,11 @@ public class UpStream extends AirAbility implements AddonAbility {
 
     @Override
     public String getAuthor() {
-        return "Foltinium";
+        return Korrium.dev;
     }
 
     @Override
     public String getVersion() {
-        return Korrium.getPlugin(Korrium.class).getPluginMeta().getVersion();
+        return Korrium.version;
     }
 }

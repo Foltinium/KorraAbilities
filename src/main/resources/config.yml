@@ -148,3 +148,64 @@ Korrium:
           Enabled: true
           Amplifier: 1
           Duration: 40
+  Water:
+    WaterBall:
+      Description: "WaterBall pulls a stream of water from a nearby source and gathers it into a dense orb hovering before you, growing more powerful the longer it's held, before it can be hurled forward to slam into anything in its path."
+      Instructions: "\n(Select) Left click a nearby water source to draw from it.\n(Charge) Hold sneak to pull the water in and shape it into an orb — the longer you hold, the stronger the shot.\n(Launch) Release sneak to send the orb flying forward.\n(Steer, if enabled) Keep your target in sight to gradually curve the orb's course while it's in flight."
+      Cooldown: 10000
+      SelectRange: 8.0
+      # How far the player can move away from the selected source while pulling or charging, in blocks —
+      # moving further cancels the ability and returns the water to its source
+      MaxSourceDistance: 12.0
+      # Speed at which the pulled water travels from the source to the forming point, in blocks per second
+      # (separate from Stage*.Speed, which only applies once the orb is launched)
+      PullSpeed: 25.0
+      # How much the source-to-orb particle stream bows sideways, relative to the straight-line distance.
+      # 0 = perfectly straight, higher values give a more pronounced arc (0.15-0.3 looks natural)
+      StreamCurveStrength: 0.3
+      # Distance in front of the player's eyes where the orb is held while charging, in blocks
+      FormDistance: 3.0
+      # Number of blocks (3-5) the orb shows at Stage 2, and the shape actually fired if released during Stage 2.
+      # Counted from the start of the orb's block layout (center, up, down, north, south, east, west) —
+      # low values omit the horizontal arms rather than shrinking the whole shape evenly
+      Stage2BlockCount: 5
+      Stage1:
+        Duration: 500
+        Damage: 1.5
+        Range: 15.0
+        Speed: 18.0
+        Knockback: 0.4
+        CollisionRadius: 0.7
+      Stage2:
+        Duration: 1500
+        Damage: 3.0
+        Range: 28.0
+        Speed: 22.0
+        Knockback: 1.0
+        Splash:
+          # Whether the orb bursts in an area splash on impact
+          ApplySplash: true
+          Damage: 0.5
+          Radius: 2.0
+        CollisionRadius: 1.1
+      Stage3:
+        Duration: 3000
+        Damage: 4.0
+        Range: 40.0
+        Speed: 25.0
+        Knockback: 1.5
+        Splash:
+          ApplySplash: true
+          Damage: 1.0
+          Radius: 2.5
+        # Whether orb keeps flying through living targets instead of bursting on the first hit
+        Piercing: true
+        # Maximum number of entities a piercing orb can hit before it bursts.
+        # 0 means no limit — it flies through every target until it hits a wall or runs out of range.
+        # Has no effect unless Piercing is enabled
+        MaxPierce: 3
+        CollisionRadius: 1.5
+      # Length of the flowing trail left behind the orb, both while it's being pulled in and once launched,
+      # from 0 (no trail) to 7 (matches Minecraft's water level range)
+      TrailLength: 4
+      Controllable: true

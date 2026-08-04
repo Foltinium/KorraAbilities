@@ -1,7 +1,7 @@
 name: Korrium
-version: '${version}'
-
 main: ru.foltinium.korrium.Korrium
+author: Foltinium
+version: '${version}'
 api-version: '1.21'
 depend:
   - ProjectKorra
@@ -28,4 +28,7 @@ permissions:
     default: true
   bending.ability.AirFist:
     description: Allows you to use the AirFist ability
+    default: true
+  bending.ability.WaterBall:
+    description: Allows you to use the WaterBall ability
     default: true

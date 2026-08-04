@@ -16,6 +16,7 @@ import ru.foltinium.korrium.ability.airbending.AirFist;
 import ru.foltinium.korrium.ability.airbending.UpStream;
 import ru.foltinium.korrium.ability.earthbending.EarthSpike;
 import ru.foltinium.korrium.ability.firebending.FireTriad;
+import ru.foltinium.korrium.ability.waterbending.WaterBall;
 
 public class AbilityListener implements Listener {
     @EventHandler
@@ -41,6 +42,10 @@ public class AbilityListener implements Listener {
             if (!CoreAbility.hasAbility(player, UpStream.class)) new UpStream(player);
         if (boundAbility.equalsIgnoreCase("EarthSpike"))
             if (!CoreAbility.hasAbility(player, EarthSpike.class)) new EarthSpike(player);
+        if (boundAbility.equalsIgnoreCase("WaterBall")) {
+            WaterBall ball = CoreAbility.getAbility(player, WaterBall.class);
+            if (ball != null && ball.getPhase() == WaterBall.Phase.SELECTED) ball.startPulling();
+        }
     }
 
     @EventHandler
@@ -58,6 +63,7 @@ public class AbilityListener implements Listener {
         if (boundAbility.equalsIgnoreCase("AirDisc")) new AirDisc(player);
         if (boundAbility.equalsIgnoreCase("EarthSpike")) EarthSpike.launch(player);
         if (boundAbility.equalsIgnoreCase("AirFist")) new AirFist(player);
+        if (boundAbility.equalsIgnoreCase("WaterBall")) new WaterBall(player);
     }
 
     @EventHandler
